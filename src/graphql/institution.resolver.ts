@@ -2,7 +2,7 @@ import { Resolver, Mutation, Args, Query, Context, ResolveField, Parent, Int, Fl
 import { InstitutionService } from '../services/institution.service';
 import { Institution } from '../@generated/institution/institution.model';
 import { Permission } from '../middlewares/permissions.decorator';
-import { UseGuards } from '@nestjs/common';
+import { Logger, UseGuards } from '@nestjs/common';
 import { PermissionsGuard } from '../middlewares/permissions.guard';
 import { InstitutionCreateDto, InstitutionUpdateDto } from '../dto/institution.dto';
 import { Church } from 'src/@generated/church/church.model';
@@ -72,7 +72,9 @@ export class InstitutionResolver {
   async institution(@Args('id') id: string): Promise<Institution | null> {
     try {
       return await this.institutionService.getInstitutionById(id);
-    } catch {
+    } catch (error) {
+      // Mantém o retorno null (o front trata), mas registra a causa em vez de engolir o erro
+      Logger.warn(`institution(${id}) returned null: ${error instanceof Error ? error.message : String(error)}`, 'InstitutionResolver');
       return null;
     }
   }
