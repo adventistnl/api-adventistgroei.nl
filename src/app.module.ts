@@ -22,6 +22,7 @@ import { LoggingInterceptor } from './interceptors/logging.interceptor';
 import { GlobalExceptionFilter } from './filters/global-exception.filter';
 import { ActivityDocumentsController } from './controllers/activity-documents.controller';
 import { SubsidyReceiptController } from './controllers/subsidy-receipt.controller';
+import { MockupReviewController } from './controllers/mockup-review.controller';
 import { ZipCodeModule } from './modules/zip-code.module';
 
 
@@ -112,7 +113,7 @@ import { ZipCodeModule } from './modules/zip-code.module';
       }),
     }),
   ],
-  controllers: [ActivityDocumentsController, SubsidyReceiptController],
+  controllers: [ActivityDocumentsController, SubsidyReceiptController, MockupReviewController],
   providers: [
     // Logging system
     LoggerService,
